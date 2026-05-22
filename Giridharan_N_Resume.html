@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giridharan N – Resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600;700;800&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --dark: #1C2535;
+    --dark2: #232E42;
+    --accent: #7C6AF7;
+    --accent2: #A89BF8;
+    --white: #FFFFFF;
+    --off-white: #F7F8FC;
+    --text: #2C2C3E;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --left-width: 62%;
+    --right-width: 38%;
+  }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 9.5pt;
+    color: var(--text);
+    background: #e8e8e8;
+    line-height: 1.45;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: white;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    page-break-after: always;
+  }
+
+  /* ── TOP HEADER BAR ── */
+  .header {
+    display: flex;
+    background: var(--white);
+    border-bottom: 3px solid var(--accent);
+    padding: 0;
+  }
+
+  .header-left {
+    width: var(--left-width);
+    padding: 22px 28px 18px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .name {
+    font-family: 'Raleway', sans-serif;
+    font-size: 28pt;
+    font-weight: 800;
+    color: var(--dark);
+    letter-spacing: -0.5px;
+    line-height: 1;
+    border: 2.5px solid var(--accent);
+    display: inline-block;
+    padding: 3px 10px 3px 0;
+    margin-bottom: 4px;
+  }
+
+  .college-name {
+    font-family: 'Raleway', sans-serif;
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-top: 5px;
+  }
+
+  .contacts {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 16px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 8.5pt;
+    color: var(--muted);
+  }
+
+  .contact-item svg {
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+
+  .header-right {
+    width: var(--right-width);
+    background: var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .photo-box {
+    width: 90px;
+    height: 110px;
+    border: 3px solid var(--accent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.35);
+    font-size: 7.5pt;
+    text-align: center;
+    gap: 6px;
+    border-radius: 2px;
+    background: rgba(255,255,255,0.05);
+  }
+
+  /* ── BODY LAYOUT ── */
+  .body {
+    display: flex;
+    flex: 1;
+  }
+
+  /* ── LEFT COLUMN ── */
+  .left {
+    width: var(--left-width);
+    padding: 22px 28px 22px 30px;
+    background: var(--white);
+  }
+
+  /* ── RIGHT COLUMN ── */
+  .right {
+    width: var(--right-width);
+    background: var(--dark);
+    color: var(--white);
+    padding: 22px 22px 22px 22px;
+  }
+
+  /* ── SECTION TITLES ── */
+  .section-title {
+    font-family: 'Raleway', sans-serif;
+    font-size: 11.5pt;
+    font-weight: 700;
+    color: var(--text);
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 4px;
+    margin-bottom: 12px;
+    margin-top: 18px;
+    letter-spacing: 0.3px;
+  }
+
+  .section-title:first-of-type,
+  .left > *:first-child {
+    margin-top: 0;
+  }
+
+  .right .section-title {
+    color: var(--white);
+    border-bottom-color: var(--accent2);
+    font-size: 11pt;
+  }
+
+  /* ── EXPERIENCE / INTERNSHIP ── */
+  .entry { margin-bottom: 13px; }
+
+  .entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1px;
+  }
+
+  .entry-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 9.5pt;
+    color: var(--dark);
+  }
+
+  .entry-date {
+    font-size: 8pt;
+    color: var(--muted);
+    font-style: italic;
+    white-space: nowrap;
+    margin-left: 8px;
+  }
+
+  .entry-org {
+    font-size: 8.5pt;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .entry-bullets {
+    list-style: none;
+    padding: 0;
+  }
+
+  .entry-bullets li {
+    padding-left: 12px;
+    position: relative;
+    font-size: 8.8pt;
+    color: #3C3C50;
+    margin-bottom: 2px;
+    line-height: 1.4;
+  }
+
+  .entry-bullets li::before {
+    content: "▪";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 9pt;
+  }
+
+  /* ── EDUCATION ── */
+  .edu-entry { margin-bottom: 10px; }
+
+  .edu-degree {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 9.5pt;
+    color: var(--dark);
+  }
+
+  .edu-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .edu-school {
+    font-size: 8.5pt;
+    color: var(--muted);
+  }
+
+  .edu-grade {
+    font-size: 8.5pt;
+    color: var(--accent);
+    font-weight: 600;
+    white-space: nowrap;
+    margin-left: 8px;
+  }
+
+  .edu-year {
+    font-size: 8pt;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  /* ── RIGHT SIDE ── */
+  .about-text {
+    font-size: 8.8pt;
+    color: rgba(255,255,255,0.82);
+    line-height: 1.55;
+  }
+
+  /* Skills */
+  .skill-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 8.8pt;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 5px;
+    line-height: 1.4;
+  }
+
+  .skill-item::before {
+    content: "◆";
+    color: var(--accent2);
+    font-size: 7pt;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .skill-label {
+    font-weight: 600;
+    color: var(--accent2);
+    margin-right: 3px;
+  }
+
+  /* Language */
+  .lang-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 8.8pt;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 5px;
+  }
+
+  .lang-item::before {
+    content: "◆";
+    color: var(--accent2);
+    font-size: 7pt;
+    flex-shrink: 0;
+  }
+
+  /* Awards */
+  .award-item {
+    margin-bottom: 10px;
+  }
+
+  .award-year {
+    font-size: 7.5pt;
+    color: var(--accent2);
+    margin-bottom: 1px;
+  }
+
+  .award-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 8.8pt;
+    color: var(--white);
+    line-height: 1.35;
+  }
+
+  .award-body {
+    font-size: 8pt;
+    color: rgba(255,255,255,0.65);
+    margin-top: 2px;
+    line-height: 1.4;
+  }
+
+  /* Cert items */
+  .cert-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    font-size: 8.8pt;
+    color: #3C3C50;
+    margin-bottom: 5px;
+    line-height: 1.4;
+  }
+
+  .cert-item::before {
+    content: "▪";
+    color: var(--accent);
+    font-size: 9pt;
+    flex-shrink: 0;
+  }
+
+  .cert-issuer {
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* ── PAGE 2 ── */
+  .page2-header {
+    background: var(--dark);
+    padding: 10px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .page2-name {
+    font-family: 'Raleway', sans-serif;
+    font-size: 13pt;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+
+  .page2-label {
+    font-size: 8pt;
+    color: var(--accent2);
+    font-style: italic;
+  }
+
+  /* Workshop items on page 2 */
+  .ws-item {
+    padding-left: 12px;
+    position: relative;
+    font-size: 8.8pt;
+    color: #3C3C50;
+    margin-bottom: 4px;
+    line-height: 1.4;
+  }
+
+  .ws-item::before {
+    content: "▪";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 14px 0;
+  }
+
+  /* Paper tag */
+  .paper-tag {
+    display: inline-block;
+    background: rgba(124,106,247,0.1);
+    color: var(--accent);
+    font-size: 7.5pt;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 20px;
+    margin-bottom: 3px;
+    border: 1px solid rgba(124,106,247,0.25);
+  }
+
+  .paper-title {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 700;
+    font-size: 9pt;
+    color: var(--dark);
+    margin-bottom: 2px;
+  }
+
+  .paper-conf {
+    font-size: 8.3pt;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 3px;
+  }
+
+  .paper-desc {
+    font-size: 8.5pt;
+    color: #3C3C50;
+    line-height: 1.4;
+  }
+
+  @media print {
+    body { background: white; }
+    .page { margin: 0; page-break-after: always; width: 210mm; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════
+     PAGE 1
+════════════════════════════════════════════ -->
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <div class="name">GIRIDHARAN N</div>
+      <div class="college-name">Sri Manakula Vinayagar Engineering College</div>
+      <div class="contacts">
+        <div class="contact-item">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          +91 9043798976
+        </div>
+        <div class="contact-item">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+          girijggh2023@gmail.com
+        </div>
+        <div class="contact-item">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          linkedin.com/in/Giridharan
+        </div>
+        <div class="contact-item">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22"/></svg>
+          github.com/Giridharan
+        </div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="photo-box"><img src="photo.jpg">
+         <svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Insert<br>Photo</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- LEFT COLUMN -->
+    <div class="left">
+
+      <!-- INTERNSHIP EXPERIENCE -->
+      <div class="section-title">Internship Experience</div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">VLSI Design Intern</div>
+          <div class="entry-date">Jan 2025 – Present</div>
+        </div>
+        <div class="entry-org">Taras Systems</div>
+        <ul class="entry-bullets">
+          <li>Working on Very Large Scale Integration (VLSI) and semiconductor technology, with exposure to digital circuit design and verification.</li>
+          <li>Designing and simulating logic circuits using Verilog HDL on Vivado (Xilinx) EDA tools.</li>
+          <li>Developing understanding of ASIC and FPGA design flows in a professional environment.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">Embedded Systems Intern</div>
+          <div class="entry-date">1 Week · 2024</div>
+        </div>
+        <div class="entry-org">VI Microsystems Pvt. Ltd., Perungudi, Chennai</div>
+        <ul class="entry-bullets">
+          <li>Gained hands-on experience in microcontroller interfacing and embedded hardware development.</li>
+          <li>Worked with 8051, STM32, and Raspberry Pi Pico for GPIO control, serial communication, and peripheral interfacing.</li>
+          <li>Implemented real-time embedded programs and tested hardware modules in a professional lab setting.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">Embedded System Developer Virtual Intern</div>
+          <div class="entry-date">2024</div>
+        </div>
+        <div class="entry-org">Microchip Technology (Online)</div>
+        <ul class="entry-bullets">
+          <li>Completed virtual internship covering microcontroller architecture, firmware development, and embedded system design principles.</li>
+        </ul>
+      </div>
+
+      <!-- PROJECTS -->
+      <div class="section-title">Projects</div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">Dual Mode Water Pack</div>
+          <div class="entry-date">Ongoing · Team Leader</div>
+        </div>
+        <div class="entry-org">Mini Project | Arduino · Peltier Module · DS18B20 Sensor</div>
+        <ul class="entry-bullets">
+          <li>Developed a wearable hot and cold therapy pack using a Peltier Module (TEC1-12706) controlled by Arduino Uno, with mode selection via push button.</li>
+          <li>Integrated DS18B20 temperature sensor for real-time thermal monitoring with automatic cutoff at unsafe limits.</li>
+          <li>Designed for portability and reuse, targeting pain relief and injury treatment applications.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">Defective Mosquito Coil Detection System</div>
+          <div class="entry-date">Team Leader</div>
+        </div>
+        <div class="entry-org">Micro Project | Sensor-Based Quality Control</div>
+        <ul class="entry-bullets">
+          <li>Built an automated detection system to identify defective mosquito coils during the manufacturing process.</li>
+          <li>Reduced defective outputs and minimized manual inspection errors using sensor-based logic.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">MSK Perfumes E-Commerce Website</div>
+          <div class="entry-date">Hobby Project</div>
+        </div>
+        <div class="entry-org">Web Project | HTML · CSS</div>
+        <ul class="entry-bullets">
+          <li>Designed and developed a functional e-commerce website with product listings, display pages, and basic purchase functionality using HTML and CSS.</li>
+        </ul>
+      </div>
+
+      <!-- EDUCATION -->
+      <div class="section-title">Education</div>
+
+      <div class="edu-entry">
+        <div class="edu-row">
+          <div class="edu-degree">B.Tech – Electronics &amp; Communication Engineering</div>
+          <div class="edu-year">Jun 2023 – Present</div>
+        </div>
+        <div class="edu-row">
+          <div class="edu-school">Sri Manakula Vinayagar Engineering College, Puducherry</div>
+          <div class="edu-grade">CGPA: 7.84</div>
+        </div>
+      </div>
+
+      <div class="edu-entry">
+        <div class="edu-row">
+          <div class="edu-degree">Higher Secondary Certificate (12th)</div>
+          <div class="edu-year">Apr 2023</div>
+        </div>
+        <div class="edu-row">
+          <div class="edu-school">Presidency Hr. Sec. School</div>
+          <div class="edu-grade">85.6%</div>
+        </div>
+      </div>
+
+      <div class="edu-entry">
+        <div class="edu-row">
+          <div class="edu-degree">SSLC – Secondary School (10th)</div>
+          <div class="edu-year">Mar 2021</div>
+        </div>
+        <div class="edu-row">
+          <div class="edu-school">Jawahar Vidhya Nikethan Hr. Sec. School</div>
+          <div class="edu-grade">80%</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="right">
+
+      <!-- ABOUT ME -->
+      <div class="section-title" style="margin-top:0">About Me</div>
+      <p class="about-text">
+        Motivated ECE student with hands-on experience in Embedded Systems, IoT, and VLSI Design. Proficient in microcontroller programming (8051, STM32, Raspberry Pi Pico), Verilog HDL, and EDA tools. Experienced in leading technical projects and presenting research at international conferences. Eager to contribute to the semiconductor and embedded systems industry.
+      </p>
+
+      <!-- TECHNICAL SKILLS -->
+      <div class="section-title">Technical Skills</div>
+
+      <div class="skill-item"><span><span class="skill-label">Languages:</span> C, Java, Verilog HDL, HTML</span></div>
+      <div class="skill-item"><span><span class="skill-label">MCU Platforms:</span> 8051, STM32, Raspberry Pi Pico, Arduino Uno</span></div>
+      <div class="skill-item"><span><span class="skill-label">VLSI / EDA:</span> Vivado (Xilinx), Verilog, Digital Circuit Design</span></div>
+      <div class="skill-item"><span><span class="skill-label">Tools:</span> MATLAB, Arduino IDE, Vivado</span></div>
+      <div class="skill-item"><span><span class="skill-label">Domains:</span> Embedded Systems, VLSI, IoT, Web Dev</span></div>
+
+      <!-- LANGUAGE -->
+      <div class="section-title">Languages</div>
+      <div class="lang-item">Tamil &nbsp;–&nbsp; Native</div>
+      <div class="lang-item">English &nbsp;–&nbsp; Professional</div>
+
+      <!-- AWARDS -->
+      <div class="section-title">Awards &amp; Achievements</div>
+
+      <div class="award-item">
+        <div class="award-year">2025 · College Level</div>
+        <div class="award-title">Best Paper Award – Techvolution'25</div>
+        <div class="award-body">Sri Manakula Vinayagar Engineering College. Paper: "Vehicle Speed Control System for Two Wheelers."</div>
+      </div>
+
+      <div class="award-item">
+        <div class="award-year">2025 · International Level</div>
+        <div class="award-title">ICMST'25 – International Conference</div>
+        <div class="award-body">Presented "Integrated Thermal Imaging and Moisture Sensing for Precise Tracking and Behavioral Analysis of Termites."</div>
+      </div>
+
+      <div class="award-item">
+        <div class="award-year">2025 · National Level</div>
+        <div class="award-title">Hack and Beyond Hackathon</div>
+        <div class="award-body">Participated in national-level hackathon at SRM Institute of Science and Technology, Kattankulathur.</div>
+      </div>
+
+      <!-- CERTIFICATIONS -->
+      <div class="section-title">Certifications</div>
+      <div class="skill-item"><span>Cloud Computing &amp; Distributed Systems – <span class="skill-label">NPTEL Elite Silver</span></span></div>
+      <div class="skill-item"><span>VLSI Design and Verification Course – <span class="skill-label">SMVEC</span></span></div>
+      <div class="skill-item"><span>VLSI System on Chip (SoC) Design – <span class="skill-label">Overview Cert.</span></span></div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════════
+     PAGE 2
+════════════════════════════════════════════ -->
+<div class="page">
+
+  <!-- PAGE 2 HEADER BAR -->
+  <div class="page2-header">
+    <div class="page2-name">GIRIDHARAN N</div>
+    <div class="page2-label">Electronics &amp; Communication Engineering · Page 2 of 2</div>
+  </div>
+
+  <div class="body">
+
+    <!-- LEFT COLUMN PAGE 2 -->
+    <div class="left">
+
+      <!-- RESEARCH & PUBLICATIONS -->
+      <div class="section-title" style="margin-top:0">Research &amp; Publications</div>
+
+      <div class="entry" style="margin-bottom:14px">
+        <div class="paper-tag">Best Paper Award · College Level · 2025</div>
+        <div class="paper-title">Vehicle Speed Control System for Two Wheelers</div>
+        <div class="paper-conf">Techvolution'25 – Sri Manakula Vinayagar Engineering College</div>
+        <div class="paper-desc">Proposed an automated speed regulation mechanism for two-wheelers to enhance rider safety and reduce road accidents. The system uses speed-sensing hardware with an automatic intervention circuit to maintain safe velocity limits.</div>
+      </div>
+
+      <div class="entry" style="margin-bottom:14px">
+        <div class="paper-tag">International Conference · 2025</div>
+        <div class="paper-title">Integrated Thermal Imaging and Moisture Sensing for Precise Tracking and Behavioral Analysis of Termites</div>
+        <div class="paper-conf">ICMST'25 – International Conference on Materials Science &amp; Technology</div>
+        <div class="paper-desc">Proposed an integrated sensor system combining thermal cameras and moisture sensors to track termite movement and analyze their behavior with high precision, offering a smarter alternative to conventional pest detection methods for structural safety applications.</div>
+      </div>
+
+      <!-- WORKSHOPS & TRAINING -->
+      <div class="section-title">Workshops &amp; Training</div>
+
+      <div class="ws-item"><strong>"Hack and Beyond" Technical Workshop</strong> – SRM Institute of Science and Technology, Kattankulathur (2025). Participated in intensive hands-on sessions on cutting-edge engineering challenges.</div>
+      <div class="ws-item"><strong>IoT with Robotics Workshop</strong> – Saarang 2025, IIT Madras. Gained practical exposure to IoT-driven robotics applications and real-time embedded control systems.</div>
+      <div class="ws-item"><strong>"Bot Series: Making Bots using IoT"</strong> – Robotics Club &amp; IETE Students Forum, Sri Manakula Vinayagar Engineering College (2025). Developed knowledge of bot design using IoT hardware and programming.</div>
+
+      <!-- CLUB ACTIVITIES -->
+      <div class="section-title">Club &amp; Co-Curricular Activities</div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">Member – Entrepreneurship Club</div>
+          <div class="entry-date">2023 – Present</div>
+        </div>
+        <div class="entry-org">Sri Manakula Vinayagar Engineering College</div>
+        <ul class="entry-bullets">
+          <li>Attended sessions on startup culture, business ideation, and innovation-driven thinking.</li>
+          <li>Participated in ideathons and entrepreneurship awareness programs that developed business acumen alongside technical skills.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="entry-header">
+          <div class="entry-title">IEEE Student Chapter – Active Participant</div>
+          <div class="entry-date">2023 – Present</div>
+        </div>
+        <div class="entry-org">Sri Manakula Vinayagar Engineering College</div>
+        <ul class="entry-bullets">
+          <li>Participated in technical seminars, workshops, and paper presentations organized by the IEEE student chapter.</li>
+        </ul>
+      </div>
+
+      <!-- COMMUNITY SERVICE -->
+      <div class="section-title">Community Service &amp; Social Initiatives</div>
+
+      <div class="ws-item"><strong>2026 TN State Legislative Election Volunteer</strong> – Assisted elderly citizens and persons with disabilities in exercising their right to vote, coordinating with election officials to ensure inclusive democratic participation.</div>
+      <div class="ws-item"><strong>Beach Cleaning Drive</strong> – Participated in a community beach cleaning initiative to promote environmental awareness and reduce marine pollution.</div>
+      <div class="ws-item"><strong>Drug Abuse Awareness Campaign</strong> – Volunteered in a public awareness program educating the community about the dangers of substance abuse.</div>
+
+    </div>
+
+    <!-- RIGHT COLUMN PAGE 2 -->
+    <div class="right">
+
+      <!-- LEADERSHIP -->
+      <div class="section-title" style="margin-top:0">Leadership</div>
+      <p class="about-text" style="margin-bottom:10px">
+        Led teams as <strong style="color:#fff">Team Leader</strong> for multiple academic projects, coordinating task allocation, resolving challenges, and ensuring timely delivery. Volunteered as a support coordinator during the 2026 State Legislative Elections, assisting elderly and differently-abled voters — an experience that developed empathy, coordination, and real-world leadership.
+      </p>
+
+      <!-- SOFT SKILLS -->
+      <div class="section-title">Soft Skills</div>
+      <div class="skill-item">Team Leadership &amp; Collaboration</div>
+      <div class="skill-item">Technical Presentation &amp; Communication</div>
+      <div class="skill-item">Problem-Solving &amp; Analytical Thinking</div>
+      <div class="skill-item">Research &amp; Documentation</div>
+      <div class="skill-item">Time Management &amp; Adaptability</div>
+
+      <!-- HOBBIES -->
+      <div class="section-title">Interests &amp; Hobbies</div>
+      <div class="skill-item">Listening to Music</div>
+      <div class="skill-item">Exploring New Technologies</div>
+      <div class="skill-item">Participating in College Events</div>
+      <div class="skill-item">Spending Time with Family &amp; Friends</div>
+
+      <!-- DECLARATION -->
+      <div class="section-title">Declaration</div>
+      <p class="about-text">
+        I hereby declare that all the information provided in this resume is true and correct to the best of my knowledge and belief. I take full responsibility for its accuracy.
+      </p>
+      <p class="about-text" style="margin-top:28px; font-style:italic; font-size:8pt; color:rgba(255,255,255,0.5)">
+        Place: Puducherry<br>
+        Date: May 2026<br><br>
+        <strong style="color:rgba(255,255,255,0.8)">Giridharan N</strong>
+      </p>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
